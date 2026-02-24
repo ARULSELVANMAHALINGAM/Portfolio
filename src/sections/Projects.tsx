@@ -15,6 +15,7 @@ export function Projects() {
           <ProjectCard
             key={project.title}
             title={project.title}
+            github={project.github}
             description={project.description}
             tech={project.tech}
             index={index}

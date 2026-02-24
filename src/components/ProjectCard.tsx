@@ -6,6 +6,7 @@ interface ProjectCardProps {
   description: string
   tech: string[]
   index: number
+  github?: string
 }
 
 export function ProjectCard({
@@ -13,13 +14,14 @@ export function ProjectCard({
   description,
   tech,
   index,
+  github,
 }: ProjectCardProps) {
   const tiltRef = useTilt<HTMLDivElement>({
     max: 18,
     speed: 800,
   })
 
-  return (
+  const card = (
     <motion.div
       ref={tiltRef}
       initial={{ opacity: 0, y: 24, scale: 0.96 }}
@@ -45,6 +47,21 @@ export function ProjectCard({
       </div>
     </motion.div>
   )
+
+  if (github) {
+    return (
+      <a
+        href={github}
+        target="_blank"
+        rel="noreferrer"
+        className="block no-underline"
+      >
+        {card}
+      </a>
+    )
+  }
+
+  return card
 }
 
 
