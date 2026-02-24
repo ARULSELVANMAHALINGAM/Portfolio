@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  @apply bg-background-dark text-slate-100 font-sans antialiased;
+  background-image: radial-gradient(
+      circle at top,
+      rgba(56, 189, 248, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at bottom,
+      rgba(168, 85, 247, 0.22),
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+.light body {
+  @apply bg-background-light text-slate-900;
+}
+
+a {
+  @apply text-accent-blue transition-colors duration-200;
+}
+
+a:hover {
+  @apply text-accent-purple;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.7),
+    rgba(168, 85, 247, 0.7)
+  );
+  border-radius: 999px;
+}
+
+.glass-panel {
+  @apply bg-glass/80 backdrop-blur-xl border border-white/10 shadow-[0_0_30px_rgba(15,23,42,0.8)] rounded-3xl;
+}
+
+.neon-border {
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.5),
+    0 0 60px rgba(168, 85, 247, 0.4);
+}
+
+.btn-primary {
+  @apply relative inline-flex items-center justify-center rounded-full px-6 py-2 text-sm font-semibold text-white bg-gradient-to-r from-accent-blue to-accent-purple shadow-neon-blue overflow-hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.25),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.btn-primary:hover::after {
+  opacity: 1;
+}
+
+.btn-outline {
+  @apply relative inline-flex items-center justify-center rounded-full px-6 py-2 text-sm font-semibold border border-accent-blue/60 text-accent-blue hover:text-accent-purple hover:border-accent-purple/70 transition-colors;
+}
+
+.section-title {
+  @apply text-2xl md:text-3xl font-semibold tracking-tight;
+}
+
+.section-eyebrow {
+  @apply text-xs uppercase tracking-[0.25em] text-accent-blue mb-2;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full border border-white/10 bg-slate-900/60 px-3 py-1 text-xs text-slate-200;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    120deg,
+    #38bdf8,
+    #a855f7,
+    #4ade80,
+    #f97316
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.floating {
+  animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
